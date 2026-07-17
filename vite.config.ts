@@ -17,7 +17,7 @@ function figmaAssetResolver() {
 }
 
 export default defineConfig({
-  base: '/Arnel/',
+  base: './',
   build: {
     outDir: 'docs',
     rollupOptions: {
