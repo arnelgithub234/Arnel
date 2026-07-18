@@ -17,6 +17,7 @@ const projects = [
     tags: ["MongoDB", "Express.js", "React.js", "Node.js", "PWA"],
     year: "2024–2025",
     role: "Lead Researcher & Front-End Developer",
+    link: "https://campus-eats-iota.vercel.app/",
     highlight: true,
   },
   {
@@ -38,6 +39,17 @@ const projects = [
     year: "2026",
     role: "Linguistic Data Contributor",
     highlight: false,
+  },
+  {
+    title: "Weather App + Day Planner",
+    subtitle: "Full-Stack Web Application",
+    description:
+      "A full-stack weather and planning app that combines daily and weekly forecasts with task scheduling, alerts, and priority-based planning using Laravel, React, and MySQL.",
+    tags: ["Laravel", "React", "MySQL", "OpenWeatherMap", "Axios"],
+    year: "2026",
+    role: "Full-Stack Developer",
+    link: "https://github.com/arnelgithub234/weather_app",
+    highlight: true,
   },
 ];
 
@@ -346,37 +358,55 @@ export default function App() {
         <div className="max-w-6xl mx-auto">
           <SectionLabel>Projects</SectionLabel>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
-            {projects.map((project, i) => (
-              <div
-                key={i}
-                className={`bg-card p-8 flex flex-col gap-4 group hover:bg-background transition-colors duration-200 ${project.highlight ? "md:col-span-2" : ""}`}
-              >
-                <div className="flex items-start justify-between">
+            {projects.map((project, i) => {
+              const cardContent = (
+                <>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="font-mono text-xs tracking-widest uppercase text-accent mb-1">{project.year}</p>
+                      <h3
+                        className="text-xl font-semibold leading-tight group-hover:text-accent transition-colors duration-200"
+                        style={{ fontFamily: "'Playfair Display', serif" }}
+                      >
+                        {project.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground mt-0.5">{project.subtitle}</p>
+                    </div>
+                    <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors shrink-0 mt-1" />
+                  </div>
+                  <p className="text-sm text-muted-foreground font-light leading-relaxed flex-1">{project.description}</p>
                   <div>
-                    <p className="font-mono text-xs tracking-widest uppercase text-accent mb-1">{project.year}</p>
-                    <h3
-                      className="text-xl font-semibold leading-tight group-hover:text-accent transition-colors duration-200"
-                      style={{ fontFamily: "'Playfair Display', serif" }}
-                    >
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mt-0.5">{project.subtitle}</p>
+                    <p className="font-mono text-xs text-muted-foreground tracking-wider mb-2">{project.role}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tags.map((tag) => (
+                        <span key={tag} className="font-mono text-xs px-2 py-0.5 bg-secondary/70 border border-border text-secondary-foreground">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors shrink-0 mt-1" />
+                </>
+              );
+
+              return project.link ? (
+                <a
+                  key={i}
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`bg-card p-8 flex flex-col gap-4 group hover:bg-background transition-colors duration-200 shadow-sm hover:shadow-md ${project.highlight ? "md:col-span-2 lg:col-span-2" : ""}`}
+                >
+                  {cardContent}
+                </a>
+              ) : (
+                <div
+                  key={i}
+                  className={`bg-card p-8 flex flex-col gap-4 group hover:bg-background transition-colors duration-200 shadow-sm hover:shadow-md ${project.highlight ? "md:col-span-2 lg:col-span-2" : ""}`}
+                >
+                  {cardContent}
                 </div>
-                <p className="text-sm text-muted-foreground font-light leading-relaxed flex-1">{project.description}</p>
-                <div>
-                  <p className="font-mono text-xs text-muted-foreground tracking-wider mb-2">{project.role}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="font-mono text-xs px-2 py-0.5 bg-secondary border border-border text-secondary-foreground">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
